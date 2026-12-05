@@ -19,7 +19,7 @@ export function validateContent(data) {
     if (!object || typeof object !== 'object' || Array.isArray(object) || Object.values(object).some(v => typeof v !== 'string')) throw new Error('프로필에는 텍스트만 입력해 주세요.');
   }
   for (const row of [data.profile, ...data.projects, ...data.experience, ...data.education]) {
-    for (const key of ['photo', 'github', 'linkedin', 'scholar', 'resume', 'image', 'url', 'code', 'paper']) {
+    for (const key of ['photo', 'github', 'linkedin', 'scholar', 'resume', 'image', 'logo', 'url', 'code', 'paper']) {
       if (row[key]?.trim() && !safeURL(row[key])) throw new Error(`${key}: https:// 주소 또는 assets/로 시작하는 파일 경로를 입력해 주세요.`);
     }
   }
@@ -50,10 +50,11 @@ export function renderPage(data, { year = new Date().getFullYear(), lang = 'en',
   const sections = [['about', t.about], ...(projects.length ? [['work', t.work]] : []), ...(experiences.length ? [['experience', t.experience]] : []), ...(education.length ? [['education', t.education]] : [])];
   const nav = sections.map(([id, label], i) => `<a href="#${id}"${i === 0 ? ' aria-current="location"' : ''}><span class="nav-index">${String(i + 1).padStart(2, '0')}</span>${text(label)}</a>`).join('');
   const sectionHeader = (id, title) => `<header class="section-heading"><span class="section-index">${String(sections.findIndex(s => s[0] === id) + 1).padStart(2, '0')}</span><h2>${text(title)}</h2></header>`;
-  const history = rows => rows.map(row => `<article class="history-row"><p class="period">${text(row.period)}</p><div><h3>${text(row.title)}</h3><p class="organization">${safeURL(row.url) ? localLink(row.url, row.organization) : text(row.organization)}</p>${row.description ? `<div class="description">${paragraphs(row.description)}</div>` : ''}${row.caseStudy ? `<div class="text-links project-links"><a href="${detailPath(row.caseStudy)}">${detailLabel(row.caseStudy, t.readCase)} <span aria-hidden="true">↗</span></a></div>` : ''}</div></article>`).join('');
+  const historyMeta = row => `<div class="history-meta">${safeURL(row.logo) ? `<img class="organization-logo" src="${text(asset(row.logo))}" alt="" loading="lazy" width="120" height="64">` : ''}<p class="period">${text(row.period)}</p></div>`;
+  const history = rows => rows.map(row => `<article class="history-row">${historyMeta(row)}<div><h3>${text(row.title)}</h3><p class="organization">${safeURL(row.url) ? localLink(row.url, row.organization) : text(row.organization)}</p>${row.description ? `<div class="description">${paragraphs(row.description)}</div>` : ''}${row.caseStudy ? `<div class="text-links project-links"><a href="${detailPath(row.caseStudy)}">${detailLabel(row.caseStudy, t.readCase)} <span aria-hidden="true">↗</span></a></div>` : ''}</div></article>`).join('');
   const educationHTML = education.map(row => {
     const scores = [['CGPA', row.gpa], ['Major GPA', row.majorGpa]].filter(([, value]) => value?.trim());
-    return `<article class="history-row education-row"><p class="period">${text(row.period)}</p><div><h3>${row.organization ? (safeURL(row.url) ? localLink(row.url, row.organization) : text(row.organization)) : text(row.title)}</h3>${row.organization ? `<p class="degree">${text(row.title)}</p>` : ''}${scores.length ? `<dl class="education-scores">${scores.map(([label, value]) => `<div><dt>${label}</dt><dd>${text(value)}</dd></div>`).join('')}</dl>` : ''}${row.description ? `<div class="description">${paragraphs(row.description)}</div>` : ''}</div></article>`;
+    return `<article class="history-row education-row">${historyMeta(row)}<div><h3>${row.organization ? (safeURL(row.url) ? localLink(row.url, row.organization) : text(row.organization)) : text(row.title)}</h3>${row.organization ? `<p class="degree">${text(row.title)}</p>` : ''}${scores.length ? `<dl class="education-scores">${scores.map(([label, value]) => `<div><dt>${label}</dt><dd>${text(value)}</dd></div>`).join('')}</dl>` : ''}${row.description ? `<div class="description">${paragraphs(row.description)}</div>` : ''}</div></article>`;
   }).join('');
   const projectHTML = projects.map((project, i) => {
     const casePath = project.caseStudy ? detailPath(project.caseStudy) : '';

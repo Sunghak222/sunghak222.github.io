@@ -38,8 +38,8 @@ const fieldsets = {
     ['approach', '자세히 보기 · 접근 방법 (선택)', 'textarea', '어떻게 진행했고, 무엇을 담당했나요?'],
     ['outcome', '자세히 보기 · 결과 (선택)', 'textarea', '결과나 배운 점을 적어 주세요.']
   ],
-  experience: [['caseStudy', '연결할 상세 페이지 (선택)', 'case-study', '경력 소개 아래에 상세 페이지 링크를 표시합니다.'], ['period', '기간', 'text', '2025 — Present'], ['title', '직책', 'text', '직책을 비우면 숨겨집니다.'], ['organization', '회사 / 연구실', 'text', '기관 이름'], ['url', '기관 링크 (선택)', 'url', 'https://...'], ['description', '설명 (선택)', 'textarea', '맡았던 일과 주요 기여']],
-  education: [['period', '기간', 'text', '2022 — 2026'], ['organization', '학교', 'text', '학교명이 학력 항목의 제목으로 표시됩니다.'], ['title', '전공 / 학위', 'text', '학교 아래 표시됩니다. 비우면 학력 항목이 숨겨집니다.'], ['url', '학교 링크 (선택)', 'url', 'https://...'], ['gpa', 'CGPA (선택)', 'text', '예: 3.4 / 4.3'], ['majorGpa', '전공 GPA (선택)', 'text', '예: 3.6 / 4.3'], ['description', '추가 설명 (선택)', 'textarea', '성적 외에 추가로 소개할 내용']]
+  experience: [['caseStudy', '연결할 상세 페이지 (선택)', 'case-study', '경력 소개 아래에 상세 페이지 링크를 표시합니다.'], ['period', '기간', 'text', '2025 — Present'], ['title', '직책', 'text', '직책을 비우면 숨겨집니다.'], ['organization', '회사 / 연구실', 'text', '기관 이름'], ['logo', '기관 로고 (선택)', 'image', '기간 위에 원래 비율로 표시합니다. 모바일에서는 기간 옆에 표시합니다.'], ['url', '기관 링크 (선택)', 'url', 'https://...'], ['description', '설명 (선택)', 'textarea', '맡았던 일과 주요 기여']],
+  education: [['period', '기간', 'text', '2022 — 2026'], ['organization', '학교', 'text', '학교명이 학력 항목의 제목으로 표시됩니다.'], ['logo', '학교 로고 (선택)', 'image', '기간 위에 원래 비율로 표시합니다. 모바일에서는 기간 옆에 표시합니다.'], ['title', '전공 / 학위', 'text', '학교 아래 표시됩니다. 비우면 학력 항목이 숨겨집니다.'], ['url', '학교 링크 (선택)', 'url', 'https://...'], ['gpa', 'CGPA (선택)', 'text', '예: 3.4 / 4.3'], ['majorGpa', '전공 GPA (선택)', 'text', '예: 3.6 / 4.3'], ['description', '추가 설명 (선택)', 'textarea', '성적 외에 추가로 소개할 내용']]
 };
 const names = { profile: '소개', projects: '프로젝트', experience: '경력', education: '학력' };
 function markDirty() { dirty = true; version++; $('#status').textContent = '저장하지 않은 변경사항'; }

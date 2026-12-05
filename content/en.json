@@ -80,6 +80,7 @@
       "period": "May–August 2026",
       "title": "AI Research Engineer Intern",
       "organization": "KAIST Auto-ID Labs",
+      "logo": "assets/organizations/kaist.svg",
       "description": "Built and evaluated multimodal retrieval for a conversational system that answers questions about scanned products.",
       "url": "",
       "caseStudy": "kaist-gs1-rag"
@@ -88,8 +89,9 @@
   "education": [
     {
       "period": "2021 — 2027",
-      "title": "Computer Science",
+      "title": "BSc (Hons) in Computing",
       "organization": "The Hong Kong Polytechnic University",
+      "logo": "assets/organizations/polyu.jpg",
       "description": "",
       "url": "",
       "gpa": "3.4 / 4.3",

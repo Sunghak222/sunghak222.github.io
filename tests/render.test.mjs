@@ -21,6 +21,7 @@ test('renders actual page content without a client-side fetch', () => {
   assert.match(html, /section-index">04<\/span><h2>Education/);
   assert.match(html, /section-index">02<\/span><h2>Selected Work/);
   assert.doesNotMatch(html, /A little about me|class="bio"|id="contact"/);
+  assert.doesNotMatch(html, /class="organization-logo"/);
 });
 test('omits empty sections, links, and images', () => {
   const data = structuredClone(template);
@@ -42,6 +43,12 @@ test('treats content as text and rejects executable links', () => {
   for (const url of ['javascript:alert(1)', 'data:text/html,<script>', '//evil.example', 'assets/../secret']) assert.equal(safeURL(url), '');
   data.projects[0].url = 'javascript:alert(1)';
   assert.throws(() => validateContent(data), /https/);
+  delete data.projects[0].url;
+  for (const group of ['experience', 'education']) {
+    data[group][0].logo = 'javascript:alert(1)';
+    assert.throws(() => validateContent(data), /logo/);
+    delete data[group][0].logo;
+  }
 });
 test('supports relative assets on a subpath and optional contact links', () => {
   const data = structuredClone(template);
@@ -49,6 +56,8 @@ test('supports relative assets on a subpath and optional contact links', () => {
   data.profile.resume = 'assets/cv.pdf';
   data.profile.email = 'hello@example.com';
   data.projects[0].url = 'https://example.com/?a=1&b=2';
+  data.experience[0].logo = 'assets/company.svg';
+  data.education[0].logo = 'assets/university.png';
   const html = renderPage(data);
   assert.match(html, /src="assets\/photo.jpg"/);
   assert.match(html, /href="assets\/cv.pdf"/);
@@ -57,6 +66,10 @@ test('supports relative assets on a subpath and optional contact links', () => {
   assert.ok(html.indexOf('class="portrait"') < html.indexOf('<h1'));
   assert.match(html, /a=1&amp;b=2/);
   assert.doesNotMatch(html, /(?:href|src)="\/assets/);
+  for (const logo of ['company.svg', 'university.png']) {
+    assert.ok(html.includes(`class="organization-logo" src="assets/${logo}" alt=""`));
+    assert.ok(renderPage(data, { lang: 'ko' }).includes(`src="../assets/${logo}"`));
+  }
 });
 test('rejects malformed content before replacing files', () => {
   assert.throws(() => validateContent({}), /이름/);
