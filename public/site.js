@@ -12,20 +12,77 @@ if (location.hostname === 'sunghak222.github.io' && 'serviceWorker' in navigator
   }).catch(() => { /* The portfolio also works when worker access is blocked. */ });
 }
 
-const navigation = [...document.querySelectorAll('nav a')];
-const sections = navigation.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+const navigation = [...document.querySelectorAll('nav a[href^="#"]')].map(anchor => ({
+  anchor, target: document.getElementById(decodeURIComponent(anchor.hash.slice(1)))
+})).filter(entry => entry.target);
 let scheduled = false;
+const initialNavigation = navigation.find(({ anchor }) => anchor.hash === location.hash);
+let requestedNavigation = initialNavigation ? { entry: initialNavigation, arrivedAt: null } : null;
+let scrollTimer;
 function updateNavigation() {
-  const current = [...sections].reverse().find(section => section.getBoundingClientRect().top <= 160) || sections[0];
-  for (const anchor of navigation) {
-    if (anchor.hash === `#${current?.id}`) anchor.setAttribute('aria-current', 'location');
+  scheduled = false;
+  if (!navigation.length) return;
+  const y = window.scrollY;
+  const height = window.innerHeight;
+  const maxScroll = Math.max(0, document.documentElement.scrollHeight - height);
+  const tops = navigation.map(entry => entry.target.getBoundingClientRect().top);
+  // Keep an explicitly selected anchor active when its native scroll is clamped
+  // at the page end. Resume viewport tracking as soon as the visitor moves away.
+  if (requestedNavigation?.arrivedAt != null && Math.abs(y - requestedNavigation.arrivedAt) > 2) requestedNavigation = null;
+  if (requestedNavigation && requestedNavigation.arrivedAt == null) {
+    const target = requestedNavigation.entry.target;
+    const inset = (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0)
+      + (parseFloat(getComputedStyle(target).scrollMarginTop) || 0);
+    const destination = Math.max(0, Math.min(maxScroll, target.getBoundingClientRect().top + y - inset));
+    if (Math.abs(y - destination) <= 2) requestedNavigation.arrivedAt = y;
+  }
+  let current = navigation[0];
+  if (requestedNavigation) current = requestedNavigation.entry;
+  else if (y > 2 && y >= maxScroll - 2) current = navigation.at(-1);
+  else if (y > 2) {
+    // Use each anchor's content interval, including headings whose own box is
+    // only one line tall, instead of requiring a heading to pass a fixed line.
+    let mostVisible = 0;
+    navigation.forEach((entry, index) => {
+      const end = tops[index + 1] ?? document.documentElement.scrollHeight - y;
+      const visible = Math.max(0, Math.min(height, end) - Math.max(0, tops[index]));
+      if (visible > mostVisible) { mostVisible = visible; current = entry; }
+    });
+  }
+  for (const { anchor } of navigation) {
+    if (anchor === current.anchor) anchor.setAttribute('aria-current', 'location');
     else anchor.removeAttribute('aria-current');
   }
-  scheduled = false;
 }
-window.addEventListener('scroll', () => {
+function scheduleNavigation() {
   if (!scheduled) { scheduled = true; requestAnimationFrame(updateNavigation); }
+}
+function requestNavigation(entry) {
+  requestedNavigation = { entry, arrivedAt: null };
+  scheduleNavigation();
+}
+for (const entry of navigation) entry.anchor.addEventListener('click', event => {
+  if (!event.defaultPrevented && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) requestNavigation(entry);
+});
+window.addEventListener('scroll', () => {
+  scheduleNavigation();
+  clearTimeout(scrollTimer);
+  scrollTimer = setTimeout(() => {
+    // An interrupted native smooth scroll should not leave an offscreen
+    // destination highlighted indefinitely.
+    if (requestedNavigation?.arrivedAt == null) requestedNavigation = null;
+    scheduleNavigation();
+  }, 150);
 }, { passive: true });
+window.addEventListener('hashchange', () => {
+  const entry = navigation.find(({ anchor }) => anchor.hash === location.hash);
+  if (entry) requestNavigation(entry);
+  else { requestedNavigation = null; scheduleNavigation(); }
+});
+window.addEventListener('resize', scheduleNavigation);
+window.addEventListener('load', scheduleNavigation);
+document.fonts?.ready.then(scheduleNavigation);
+if (typeof ResizeObserver !== 'undefined') new ResizeObserver(scheduleNavigation).observe(document.body);
 updateNavigation();
 
 // Copy the address with visible feedback; keep it selectable if access is denied.

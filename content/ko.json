@@ -43,7 +43,7 @@
       "period": "2026년 5월–8월",
       "title": "AI Research Engineer Intern",
       "organization": "KAIST Auto-ID Labs",
-      "logo": "assets/organizations/kaist.svg",
+      "logo": "assets/organizations/auto-id-labs.png",
       "description": "제품 라벨과 영상에서 답의 근거를 찾는 검색 기능을 개발했다. 이후 답변 실패가 발생한 단계를 추적할 수 있도록 데이터셋과 벤치마크를 구축했다.",
       "url": "",
       "caseStudy": "kaist-gs1-rag"
