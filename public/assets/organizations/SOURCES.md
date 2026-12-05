@@ -2,14 +2,14 @@
 
 Retrieved on 2026-12-05 from the institutions' official websites. These marks identify the education and experience entries in this personal portfolio. The logos remain the property of their respective institutions.
 
-## Auto-ID Labs Korea at KAIST — `auto-id-labs.png`
+## Auto-ID Labs — `auto-id-labs-mark.png`
 
-- Source image: https://autoidlab.kaist.ac.kr/img/autoidlab_logo.png
-- Official homepage using this image in both its desktop and mobile headers: https://autoidlab.kaist.ac.kr/
-- Original dimensions: `800 × 270`, RGBA PNG with a transparent background.
-- This is the official combined logo: the KAIST wordmark on the left and the Auto-ID Labs mark on the right. The KAIST university wordmark alone does not identify the laboratory.
-- The source file is stored byte-for-byte unchanged, without cropping, resizing, recolouring or canvas edits. Nontransparent artwork bounds are `x=0…799, y=33…241`; the original transparent top and bottom margins are retained.
-- SHA-256: `9bbbd4db13b2f0033323ddb90704417b9001138bd6bee039638ff89519fde78e`.
+- Source image: https://autoid.mit.edu/assets/autoid-logo.png
+- Official MIT Auto-ID Laboratory homepage using this image as its Auto-ID Labs brand logo: https://autoid.mit.edu/
+- Original dimensions: `300 × 264`, RGB PNG with a white background.
+- The standalone Auto-ID Labs mark contains the black arch, blue interior, uppercase name and black bottom bar. It does not include a university wordmark. The same mark is used within the KAIST laboratory's combined header logo: https://autoidlab.kaist.ac.kr/img/autoidlab_logo.png
+- The source file is stored byte-for-byte unchanged, without cropping, resizing, recolouring or background edits. Its blue tone and white background remain those of the official MIT-hosted source.
+- SHA-256: `fc005ef9d6277db38999440c04f6551178f8a933d78d52bcb5cd00d916a7008b`.
 
 ## The Hong Kong Polytechnic University — `polyu.png`
 

@@ -95,9 +95,8 @@ dd { margin: 0; font-size: 12px; color: var(--ink); }
 .history-row { padding: 0 0 31px; }
 .history-row + .history-row { padding-top: 31px; border-top: 1px solid var(--line); }
 .history-row:last-child { padding-bottom: 0; }
-.organization-logo { grid-column: 2; justify-self: end; width: auto; height: 44px; max-width: min(160px, 100%); object-fit: contain; object-position: right top; margin-top: 5px; }
-/* The official combined mark includes transparent space above and below its artwork. */
-.organization-logo[src$="/auto-id-labs.png"] { height: 55px; margin-top: -1px; }
+.history-row > .organization-media { grid-column: 2; width: var(--media-width); max-width: 100%; aspect-ratio: 1; display: grid; place-items: center; }
+.organization-logo { width: auto; height: 80px; max-width: 100%; object-fit: contain; object-position: center; }
 .period { margin-top: 8px; font-family: var(--mono); font-size: var(--meta-size); line-height: 1.6; color: var(--muted); }
 .organization, .degree { color: var(--muted); font-size: var(--subtitle-size); line-height: 1.5; }
 .history-row .description { margin-top: 16px; }
@@ -111,8 +110,6 @@ footer { padding: 24px 0 30px; border-top: 1px solid var(--line); display: flex;
 @media (max-width: 900px) { .page-shell { padding: 0 32px; } .intro { font-size: var(--body-size); } }
 @media (min-width: 801px) and (max-width: 1000px) {
   :root { --index-width: 24px; --media-width: 140px; --column-gap: 14px; }
-  .organization-logo { height: 38px; }
-  .organization-logo[src$="/auto-id-labs.png"] { height: 47px; }
 }
 @media (max-width: 800px) {
   :root { --section-gap: 40px; --section-title-size: 26px; --item-title-size: 26px; --index-width: 21px; --column-gap: 12px; }
@@ -140,8 +137,8 @@ footer { padding: 24px 0 30px; border-top: 1px solid var(--line); display: flex;
   .project-figure { grid-row: 1; width: var(--media-width); max-width: 100%; }
   .project.has-image .project-body { grid-row: 2; }
   .history-row { row-gap: 14px; }
-  .organization-logo { grid-row: 1; justify-self: start; height: 36px; margin-top: 0; }
-  .organization-logo[src$="/auto-id-labs.png"] { height: 46px; margin-top: -6px; margin-bottom: -5px; }
+  .history-row > .organization-media { grid-row: 1; }
+  .organization-logo { height: 72px; }
   .history-row.has-logo > .history-body { grid-row: 2; }
   .text-links { gap: 16px; }
 }
